@@ -24,7 +24,7 @@ You can then insert a tuple like this: `(2, 5)`
 So at the _first_ available address (which is 3) you have the value 5. The head only knows about sets so it really is:  
 {(2,5)} = `{([[∅]], {∅ {∅} {∅{∅}} {∅{∅}{∅{∅}}} {∅{∅}{∅{∅}}{∅{∅}{∅{∅}}}}})}`
 
-Note that sets can grow infinitely large, so there's no limit specified. It's limited by the hardware on which the VM is running.   
+Note that sets can grow infinitely large, so there's no limit specified. But the reference implementation will be using  long internally (signed because Java). And it's limited by the hardware on which the VM is running.   
 
 Possible addresses: ℕ \ {0,1,2} = {3,4,5,...}  
 Possible values: ℕ = {0,1,2,3,4,5,...}
