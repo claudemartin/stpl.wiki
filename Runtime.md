@@ -1,4 +1,4 @@
-To run stpl code you can use a virtual machine. There will be a reference implementation (possibly written in Java).
+To run stpl code you can use a virtual machine. There will be a reference implementation (possibly written in Java and most classes should actually implement `java.util.Set` or possibly a more specific Set interface).
 
 ## memory
 
