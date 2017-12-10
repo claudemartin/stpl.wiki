@@ -16,7 +16,7 @@ Nested sets = `{ {{{}}}, {{{{}}}}, {{{{{}}}}}, ... }`
 For the definition of natural numbers by Zermelo and Fraenkel (ZF) you can just read the Wikipedia page:  
 https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers
 
-The nested sets start at 3 because `{}` and `{{}}` are already in use in ZF.
+The nested sets start at 2 because `{}` and `{{}}` are already in use in ZF.
 
 The code is not loaded into the heap, so you always start with an empty set.
 You can then insert a tuple like this: `(2, 5)`
