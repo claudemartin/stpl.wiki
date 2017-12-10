@@ -1,1 +1,1 @@
-set of contributors: { Claude Martin , Shreyansh Singh }
+Set of contributors: { [Claude Martin](https://github.com/claudemartin/) , [Shreyansh Singh](https://github.com/d3bugged) }
