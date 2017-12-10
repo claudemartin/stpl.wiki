@@ -1,5 +1,7 @@
 To run stpl code you can use a virtual machine. There will be a reference implementation (possibly written in Java and most classes should actually implement `java.util.Set` or possibly a more specific Set interface).
 
+At least "Hello World" should not be too hard to write in stpl. There are not string literals, but the characters can be written to the heap and then there might even be an instruction to just print everything to _std out_.
+
 ## memory
 
 ### heap
@@ -7,9 +9,9 @@ Obviously, the memory is a set. And it can only contain other sets.
 But it can be used as a heap. So instead of just having a set or a tape there's an sequence of memory with addressing. 
 So each value has an address. You can think of it as a sequence of tuples. Each tuple is a set, but the two values (also sets) can be distinguished.
 
-There are two notations for values:  
-Zermelo–Fraenkel = `{ {}, {{}}, {{}, {{}}}, {{}, {{}}, {{}, {{}}}} ... }`
-Nested sets = `{ {{{}}}, {{{{}}}}, {{{{{}}}}}, ... }`
+There are two notations for values:     
+Zermelo–Fraenkel = `{ {}, {{}}, {{}, {{}}}, {{}, {{}}, {{}, {{}}}} ... }`     
+Nested sets = `{ {{{}}}, {{{{}}}}, {{{{{}}}}}, ... }`     
 
 For the definition of natural numbers by Zermelo and Fraenkel (ZF) you can just read the Wikipedia page:  
 https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers
@@ -17,12 +19,12 @@ https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers
 The nested sets start at 3 because `{}` and `{{}}` are already in use in ZF.
 
 The code is not loaded into the heap, so you always start with an empty set.
-You can then insert a tuple like this: `( 3, 5)`
+You can then insert a tuple like this: `(2, 5)`
 
 So at the _first_ available address (which is 3) you have the value 5. The head only knows about sets so it really is:  
-`{([[[]]], {{} {{}} {{}{{}}} {{}{{}}{{}{{}}}} {{}{{}}{{}{{}}}{{}{{}}{{}{{}}}}}})}`
+{(2,5)} = `{([[∅]], {∅ {∅} {∅{∅}} {∅{∅}{∅{∅}}} {∅{∅}{∅{∅}}{∅{∅}{∅{∅}}}}})}`
 
-Note, that sets can grow infinitely large, so there's no limit specified. It's limited my the hardware on which the VM is running.
+Note that sets can grow infinitely large, so there's no limit specified. It's limited by the hardware on which the VM is running.   
 
 Possible addresses: ℕ \ {0,1,2} = {3,4,5,...}  
 Possible values: ℕ = {0,1,2,3,4,5,...}
