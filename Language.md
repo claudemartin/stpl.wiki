@@ -29,3 +29,23 @@ Example code:
 `{ [((())) , ((), (()), ((), (()))) ] , [ (((()))) , ((), (()), ((), (())), ((), (()), ((), (())))) ] }`
 
 This would simply load `3, 4` as the program. `3` could be an instruction and `4` could be the argument. 
+
+However, the code would be exponentially larger for higher values. You'd need 6.6 Terabytes for the value 42.
+And that would be a minimized notation that looks like this:  
+`{∅{∅}{∅{∅}}{∅{∅}{∅{∅}}}{∅{∅}{∅{∅}}{∅{∅}{∅{∅}}}}{∅{…`
+
+Purists will not use anything else. But those who have yet to learn this thinking in sets will need a simplified notation.
+
+Text editors usually begin counting at "line 1" (there's no line 0). But we must start at line 2 (see above), so the first one is ignored (can be used for comments or [!#](https://en.wikipedia.org/wiki/Shebang_(Unix))).  
+Then the line number is simply the index of the instruction or value of the code.
+There might be names for the instructions, so you don't need to write a number. This looks more like assembly now.
+
+Values are just written as numbers (decimal/hex) and everything after the first space is ignored.
+```
+1: #!/bin/stpl
+2: STORE instruction to store some value at a given address
+3: 42    literally "42"
+4: x5E7  Address 1511 written as hex
+```
+
+2 is `{{{}}}` for the index of the first instruction, which might be `{{},{{}}}`. So with only that line we'd have the program `[({{{}}},{{},{{}}})]`. Then more such tuples are read until the program is ready to run.
