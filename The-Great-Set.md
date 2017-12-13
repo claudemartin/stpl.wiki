@@ -1,6 +1,6 @@
 The Great Set is the set which contains everything. Even itself.
 
-The Great Set contains you, me and everything. The whole universe. Even π, e and i are in there. 
+The Great Set contains you, me and everything. The whole universe. Every decimal place of π and all your secrets. 
 
 Existence is just the set of all states at any moment. So each state is a tuple of time and state. We know that tuples can be defined just using sets. Given the set `{a, {a,b}}` we can distinguish which is `a` and `b`. 
 
