@@ -21,12 +21,12 @@ The nested sets start at 2 because `{}` and `{{}}` are already in use in ZF.
 The code is not loaded into the heap, so you always start with an empty set.
 You can then insert a tuple like this: `(2, 5)`
 
-So at the _first_ available address (which is 3) you have the value 5. The head only knows about sets so it really is:  
+So at the _first_ available address (which is 2) you have the value 5. The heap only knows about sets so it really is:  
 {(2,5)} = `{([[∅]], {∅ {∅} {∅{∅}} {∅{∅}{∅{∅}}} {∅{∅}{∅{∅}}{∅{∅}{∅{∅}}}}})}`
 
 Note that sets can grow infinitely large, so there's no limit specified. But the reference implementation will be using  long internally (signed because Java). And it's limited by the hardware on which the VM is running.   
 
-Possible addresses: ℕ \ {0,1,2} = {3,4,5,...}  
+Possible addresses: ℕ \ {0,1} = {2,3,4,5,...}  
 Possible values: ℕ = {0,1,2,3,4,5,...}
 
 ### stack
@@ -37,9 +37,9 @@ Will there be a stack? Probably not. There's already a heap and you can simply p
 
 ### basics 
 
-The instruction set is not defined at this point.
+_The instruction set is not defined at this point._
 
-Each instruction has a fixed number of parameters. There could be instructions with many parameters and might have none. But we don't need a third set notation for instructions. So Zermelo–Fraenkel (ZF) is used. 
+Each instruction has a fixed number of parameters. There could be instructions with many parameters and some might have none. But we don't need a third set notation for instructions. So Zermelo–Fraenkel (ZF) is used. 
 
 Maybe there's something like registers. Those are not required but when there's not even a stack it would make things easier. 
 
