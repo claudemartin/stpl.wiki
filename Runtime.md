@@ -1,6 +1,6 @@
 To run stpl code you can use a virtual machine. There will be a reference implementation (possibly written in Java and most classes should actually implement `java.util.Set` or possibly a more specific Set interface).
 
-At least "Hello World" should not be too hard to write in stpl. There are not string literals, but the characters can be written to the heap and then there might even be an instruction to just print everything to _std out_.
+At least "Hello World" should not be too hard to write in stpl. There are no string literals, but the characters can be written to the heap and then there might even be an instruction to just print characters to _std out_.
 
 ## memory
 
@@ -41,28 +41,30 @@ _The instruction set is not defined at this point._
 
 Each instruction has a fixed number of parameters. There could be instructions with many parameters and some might have none. But we don't need a third set notation for instructions. So Zermelo–Fraenkel (ZF) is used. 
 
-Maybe there's something like registers. Those are not required but when there's not even a stack it would make things easier. 
-
-Some instructions that are required:
+Some instructions that would be useful:
 
 * write value `X` to address `Y`
-* perform add/subtract/multiply/divide to values of addresses X and Y to address Z
-* increment value at address `X`
-* decrement value at address `X`
-* jump forward by `X`
-* jump forward by `X` if value at address `Y` is not `∅`
+* store union/difference/intersection of `X` and `Y` to `Z`
+* increment/decrement value at address `X`
+* jump backwards/forward by `X`
+* jump backwards/forward by `X` if value at address `Y` is not `∅`
+* read character (Unicode code unit) to `X`
+* print character (Unicode code unit) at `X`
 
 et cetera.
 
+However, it might be more fun to use simpler commands. The eight commands used by brainfuck would be enough to make it Turing complete.  And the whole idea is to use set operations for everything. 
+
 ### input and output
 
-There must at least be a way to read input from the command line and parse it as a ZF natural number.
-If the user writes "{{}}" it should be written to memory as such, which is 1.
+There must at least be a way to read input from the command line and parse it as a ZF natural number. Characters can be converted. Just as we usually store a number for each character. But we could also allow users to use set notation. 
+If the user writes "{{}}" it should be written to memory as that set. But that is a nested set and would break the machine.
+
 Output must also be possible using this notation. Possibly even using [] {} and other pairs or parenthesis to highlight matching pairs. And "∅" instead of "{}".
 
 There can be instructions for the same using Hindu–Arabic numerals (0-9) but this could be seen as heresy to The Great Set.
 
-Possibly there will be operations for strings. So the VM would read/write the values as Unicode characters. Strings would be delimited by `∅`. Similar to strings in C.
+Possibly there will be operations for strings. So the VM would read/write the values as Unicode characters. Strings could be delimited by `∅`, similar to strings in C.
 
 
 
