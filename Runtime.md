@@ -29,6 +29,8 @@ Note that sets can grow infinitely large, so there's no limit specified. But the
 Possible addresses: ℕ \ {0,1} = {2,3,4,5,...}  
 Possible values: ℕ = {0,1,2,3,4,5,...}
 
+Alternatively, there could be a set of small sets that are distinct and could be used for the instructions (see below). If the instruction set is small (like in Brainfuck) we would not need the complex Zermelo–Fraenkel sets. 
+
 ### stack
 
 Will there be a stack? Probably not. There's already a heap and you can simply put your data anywhere in the heap. 
